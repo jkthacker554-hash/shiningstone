@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shining Stones — Designer Jewellery, Surat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --gold:   #C9A84C;
+    --gold2:  #E8CC7A;
+    --gold3:  #8B6914;
+    --ivory:  #FAF6EF;
+    --dark:   #0D0A06;
+    --dark2:  #1A1408;
+    --muted:  #7A6A50;
+    --light:  #F2EBD9;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; top:0; left:0; width:14px; height:14px;
+    background: var(--gold); border-radius: 50%; pointer-events:none;
+    transform: translate(-50%,-50%); z-index:9999;
+    transition: transform .15s ease, opacity .2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position:fixed; top:0; left:0; width:38px; height:38px;
+    border:1px solid var(--gold); border-radius:50%; pointer-events:none;
+    transform:translate(-50%,-50%); z-index:9998;
+    transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .2s;
+    opacity:.6;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity:.035; background-size:180px;
+  }
+
+  /* ── HEADER / NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.6rem 4rem;
+    background: linear-gradient(to bottom, rgba(13,10,6,.92), transparent);
+    backdrop-filter: blur(6px);
+  }
+  .logo {
+    font-family:'Cinzel', serif; font-size:1.25rem; letter-spacing:.22em;
+    color: var(--gold2); text-decoration:none;
+    text-transform:uppercase;
+  }
+  .logo span { color:var(--ivory); font-weight:400; }
+  .nav-links { display:flex; gap:2.4rem; list-style:none; }
+  .nav-links a {
+    font-family:'Jost', sans-serif; font-weight:300; font-size:.78rem;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--ivory);
+    text-decoration:none; opacity:.75;
+    transition: opacity .3s, color .3s;
+    position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; left:0; bottom:-4px;
+    width:0; height:1px; background:var(--gold);
+    transition:width .35s ease;
+  }
+  .nav-links a:hover { opacity:1; color:var(--gold2); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-cta {
+    background:transparent; border:1px solid var(--gold);
+    color:var(--gold); padding:.55rem 1.5rem;
+    font-family:'Jost', sans-serif; font-weight:300; font-size:.75rem;
+    letter-spacing:.18em; text-transform:uppercase; cursor:none;
+    transition:background .3s, color .3s;
+  }
+  .nav-cta:hover { background:var(--gold); color:var(--dark); }
+
+  /* ── HERO ── */
+  #hero {
+    position:relative; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,.12), transparent 70%),
+      radial-gradient(ellipse 50% 70% at 10% 80%, rgba(139,105,20,.1), transparent 60%),
+      linear-gradient(160deg, #0D0A06 0%, #1a1206 50%, #0D0A06 100%);
+  }
+  .hero-diamonds {
+    position:absolute; inset:0; z-index:2; overflow:hidden;
+  }
+  .diamond {
+    position:absolute; width:6px; height:6px;
+    background:var(--gold2); opacity:0;
+    transform:rotate(45deg);
+    animation: sparkle var(--dur) ease-in-out infinite;
+    animation-delay:var(--delay);
+  }
+  @keyframes sparkle {
+    0%,100%{opacity:0; transform:rotate(45deg) scale(.5);}
+    50%{opacity:var(--op); transform:rotate(45deg) scale(1);}
+  }
+  .hero-content {
+    position:relative; z-index:3; text-align:center;
+    padding:0 2rem;
+    animation: heroReveal 1.4s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes heroReveal {
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .hero-eyebrow {
+    font-family:'Jost', sans-serif; font-weight:200; font-size:.72rem;
+    letter-spacing:.45em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:1.8rem; opacity:0;
+    animation: fadeUp .9s .3s ease both;
+  }
+  .hero-title {
+    font-family:'Cinzel', serif; font-size:clamp(3.2rem,8vw,7.5rem);
+    font-weight:600; line-height:.96; letter-spacing:.04em;
+    color:var(--ivory);
+    margin-bottom:.6rem; opacity:0;
+    animation: fadeUp 1s .5s ease both;
+  }
+  .hero-title em {
+    font-style:italic; font-family:'Cormorant Garamond', serif;
+    font-weight:300; color:var(--gold2);
+    display:block; letter-spacing:.06em;
+  }
+  .hero-sub {
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    font-size:clamp(1.1rem,2.5vw,1.5rem); color:var(--muted);
+    margin-bottom:3rem; letter-spacing:.06em; opacity:0;
+    animation: fadeUp 1s .75s ease both;
+  }
+  .hero-actions { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap;
+    opacity:0; animation:fadeUp 1s .95s ease both; }
+  .btn-primary {
+    background:var(--gold); color:var(--dark);
+    padding:.9rem 2.8rem; font-family:'Jost', sans-serif;
+    font-size:.78rem; letter-spacing:.22em; text-transform:uppercase;
+    border:none; cursor:none; font-weight:400;
+    transition:background .3s, transform .3s;
+    position:relative; overflow:hidden;
+  }
+  .btn-primary::after {
+    content:''; position:absolute; inset:0;
+    background:rgba(255,255,255,.12); transform:translateX(-100%);
+    transition:transform .45s ease;
+  }
+  .btn-primary:hover::after { transform:translateX(0); }
+  .btn-primary:hover { background:var(--gold2); }
+  .btn-outline {
+    background:transparent; color:var(--ivory);
+    border:1px solid rgba(250,246,239,.3);
+    padding:.9rem 2.8rem; font-family:'Jost', sans-serif;
+    font-size:.78rem; letter-spacing:.22em; text-transform:uppercase;
+    cursor:none; font-weight:300;
+    transition:border-color .3s, color .3s;
+  }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold2); }
+  .hero-scroll {
+    position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+    z-index:3; display:flex; flex-direction:column; align-items:center; gap:.6rem;
+    opacity:0; animation: fadeUp 1s 1.3s ease both;
+  }
+  .hero-scroll span {
+    font-size:.65rem; letter-spacing:.35em; text-transform:uppercase;
+    color:var(--muted); font-family:'Jost', sans-serif;
+  }
+  .scroll-line {
+    width:1px; height:50px; background:linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100%{opacity:.3;transform:scaleY(1);}
+    50%{opacity:1;transform:scaleY(1.15);}
+  }
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ── MARQUEE BAND ── */
+  .marquee-band {
+    position:relative; z-index:5;
+    background:var(--gold); padding:.7rem 0; overflow:hidden;
+    border-top:1px solid var(--gold3); border-bottom:1px solid var(--gold3);
+  }
+  .marquee-track {
+    display:flex; gap:3rem; white-space:nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track span {
+    font-family:'Cinzel', serif; font-size:.68rem;
+    letter-spacing:.28em; text-transform:uppercase;
+    color:var(--dark2); font-weight:600;
+  }
+  .marquee-track .sep { color:var(--dark2); opacity:.5; }
+  @keyframes marquee {
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { position:relative; z-index:2; }
+  .section-label {
+    font-family:'Jost', sans-serif; font-weight:200; font-size:.68rem;
+    letter-spacing:.45em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:1.2rem;
+  }
+  .section-title {
+    font-family:'Cinzel', serif; font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:600; color:var(--ivory); line-height:1.1;
+    margin-bottom:1rem;
+  }
+  .section-title em {
+    font-style:italic; font-family:'Cormorant Garamond',serif;
+    font-weight:300; color:var(--gold2);
+  }
+  .divider {
+    display:flex; align-items:center; gap:1rem; margin:1.5rem 0 2.5rem;
+  }
+  .divider-line { flex:1; height:1px; background:rgba(201,168,76,.25); }
+  .divider-diamond {
+    width:7px; height:7px; background:var(--gold);
+    transform:rotate(45deg); flex-shrink:0;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding:7rem 4rem;
+    display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center;
+  }
+  .about-visual {
+    position:relative; aspect-ratio:3/4; overflow:hidden;
+  }
+  .about-img-frame {
+    width:100%; height:100%;
+    background: linear-gradient(135deg, #1f1608 0%, #2e200a 40%, #1a1206 100%);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(201,168,76,.2);
+    position:relative; overflow:hidden;
+  }
+  .about-img-frame::before {
+    content:''; position:absolute; inset:20px;
+    border:1px solid rgba(201,168,76,.12);
+    pointer-events:none;
+  }
+  .gem-icon {
+    font-size:8rem; opacity:.15; color:var(--gold2);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-12px) rotate(4deg);}
+  }
+  .about-badge {
+    position:absolute; bottom:-1.5rem; right:-1.5rem;
+    width:110px; height:110px; background:var(--gold);
+    border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; color:var(--dark); text-align:center;
+    line-height:1.1;
+  }
+  .about-badge strong { font-size:1.6rem; font-weight:700; }
+  .about-badge span { font-size:.5rem; letter-spacing:.15em; text-transform:uppercase; }
+  .about-text p {
+    font-size:1rem; line-height:1.85; color:rgba(250,246,239,.72);
+    margin-bottom:1.4rem;
+  }
+  .about-stats {
+    display:flex; gap:2.5rem; margin-top:2.5rem;
+    padding-top:2rem; border-top:1px solid rgba(201,168,76,.18);
+  }
+  .stat-num {
+    font-family:'Cinzel',serif; font-size:2rem; color:var(--gold2);
+    line-height:1;
+  }
+  .stat-label {
+    font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--muted); margin-top:.35rem;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding:7rem 4rem;
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,.04), transparent);
+  }
+  .services-header { text-align:center; margin-bottom:4rem; }
+  .services-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.5px; background:rgba(201,168,76,.15);
+    border:1px solid rgba(201,168,76,.15);
+  }
+  .service-card {
+    background:var(--dark); padding:2.8rem 2.2rem;
+    position:relative; overflow:hidden;
+    transition:background .4s;
+    cursor:none;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:3px; height:0; background:var(--gold);
+    transition:height .4s ease;
+  }
+  .service-card:hover { background:#0f0c07; }
+  .service-card:hover::before { height:100%; }
+  .service-icon {
+    font-size:2.2rem; margin-bottom:1.4rem; display:block;
+  }
+  .service-card h3 {
+    font-family:'Cinzel',serif; font-size:1rem; font-weight:600;
+    letter-spacing:.08em; color:var(--ivory); margin-bottom:.8rem;
+  }
+  .service-card p {
+    font-size:.85rem; line-height:1.75; color:var(--muted);
+  }
+
+  /* ── COLLECTION / SHOWCASE ── */
+  #collection { padding:7rem 4rem; }
+  .collection-header {
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:3.5rem; flex-wrap:wrap; gap:1.5rem;
+  }
+  .collection-grid {
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto;
+    gap:1.5px; background:rgba(201,168,76,.1);
+  }
+  .coll-item {
+    background:var(--dark2); overflow:hidden;
+    position:relative; cursor:none;
+    aspect-ratio:1;
+  }
+  .coll-item:nth-child(1){grid-column:span 5; grid-row:span 2; aspect-ratio:auto;}
+  .coll-item:nth-child(2){grid-column:span 4;}
+  .coll-item:nth-child(3){grid-column:span 3;}
+  .coll-item:nth-child(4){grid-column:span 7;}
+  .coll-item:nth-child(5){grid-column:span 3;}
+  .coll-item:nth-child(6){grid-column:span 2;}
+  .coll-bg {
+    width:100%; height:100%; min-height:220px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:4rem; position:relative;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .coll-item:hover .coll-bg { transform:scale(1.06); }
+  .coll-overlay {
+    position:absolute; inset:0; background:linear-gradient(to top, rgba(13,10,6,.85), transparent 50%);
+    opacity:0; transition:opacity .4s;
+    display:flex; align-items:flex-end; padding:1.4rem;
+  }
+  .coll-item:hover .coll-overlay { opacity:1; }
+  .coll-label {
+    font-family:'Cinzel',serif; font-size:.82rem;
+    letter-spacing:.12em; color:var(--ivory);
+  }
+  .coll-sub {
+    font-size:.7rem; letter-spacing:.12em; color:var(--gold);
+    text-transform:uppercase; margin-top:.3rem;
+  }
+
+  /* gradient palettes per card */
+  .c1{background:linear-gradient(135deg,#1a1206,#2c1f08);}
+  .c2{background:linear-gradient(135deg,#0f0e14,#1e1a2a);}
+  .c3{background:linear-gradient(135deg,#14100a,#231a0d);}
+  .c4{background:linear-gradient(135deg,#0a1014,#101c24);}
+  .c5{background:linear-gradient(135deg,#140e0e,#231515);}
+  .c6{background:linear-gradient(135deg,#0d100e,#141f18);}
+
+  /* ── TESTIMONIALS ── */
+  #reviews {
+    padding:7rem 4rem;
+    background:linear-gradient(180deg,transparent,rgba(201,168,76,.05),transparent);
+  }
+  .reviews-header { text-align:center; margin-bottom:4rem; }
+  .stars { color:var(--gold); font-size:1rem; letter-spacing:.15em; margin-bottom:2rem; }
+  .rating-big {
+    font-family:'Cinzel',serif; font-size:4rem; color:var(--gold2);
+    line-height:1;
+  }
+  .rating-meta { font-size:.75rem; letter-spacing:.25em; text-transform:uppercase;
+    color:var(--muted); margin-top:.4rem; }
+  .reviews-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem; margin-top:3.5rem;
+  }
+  .review-card {
+    border:1px solid rgba(201,168,76,.15); padding:2.2rem;
+    position:relative; background:#0f0c07;
+    transition:border-color .35s, transform .35s;
+  }
+  .review-card:hover { border-color:rgba(201,168,76,.45); transform:translateY(-4px); }
+  .review-card::before {
+    content:'\201C'; position:absolute; top:.8rem; left:1.4rem;
+    font-family:'Cormorant Garamond',serif; font-size:4rem;
+    color:var(--gold); opacity:.2; line-height:1;
+  }
+  .review-text {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:1.08rem; line-height:1.7; color:rgba(250,246,239,.78);
+    margin-bottom:1.5rem; margin-top:.5rem;
+  }
+  .reviewer {
+    display:flex; align-items:center; gap:.9rem;
+  }
+  .avatar {
+    width:38px; height:38px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold3),var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-size:.85rem; color:var(--dark);
+    font-weight:700;
+  }
+  .reviewer-name { font-size:.8rem; letter-spacing:.1em; color:var(--ivory); }
+  .reviewer-date { font-size:.68rem; color:var(--muted); margin-top:.2rem; }
+  .rev-stars { color:var(--gold); font-size:.7rem; margin-top:.2rem; }
+
+  /* ── INFO STRIP ── */
+  #info {
+    padding:5rem 4rem;
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:3rem;
+    border-top:1px solid rgba(201,168,76,.12);
+    border-bottom:1px solid rgba(201,168,76,.12);
+  }
+  .info-block h4 {
+    font-family:'Cinzel',serif; font-size:.85rem; letter-spacing:.18em;
+    color:var(--gold); text-transform:uppercase; margin-bottom:1.2rem;
+  }
+  .info-block p, .info-block a {
+    font-size:.88rem; line-height:1.9; color:rgba(250,246,239,.65);
+    text-decoration:none; display:block;
+    transition:color .3s;
+  }
+  .info-block a:hover { color:var(--gold2); }
+
+  /* ── CONTACT CTA ── */
+  #contact {
+    padding:8rem 4rem; text-align:center;
+    background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,.08), transparent);
+  }
+  #contact .section-title { margin-bottom:1rem; }
+  #contact p { color:var(--muted); max-width:480px; margin:0 auto 3rem;
+    line-height:1.8; font-size:.95rem; }
+  .contact-actions { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding:2.5rem 4rem;
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(201,168,76,.12); flex-wrap:wrap; gap:1rem;
+  }
+  footer .logo { font-size:1rem; }
+  footer p { font-size:.72rem; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
+  .footer-links { display:flex; gap:1.8rem; list-style:none; }
+  .footer-links a {
+    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; transition:color .3s;
+  }
+  .footer-links a:hover { color:var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(35px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    nav { padding:1.2rem 2rem; }
+    .nav-links { display:none; }
+    #about { grid-template-columns:1fr; gap:3rem; padding:5rem 2rem; }
+    #services, #collection, #reviews, #contact { padding:5rem 2rem; }
+    #info { grid-template-columns:1fr; padding:4rem 2rem; }
+    footer { padding:2rem; flex-direction:column; align-items:flex-start; }
+    .coll-item:nth-child(1){grid-column:span 12;}
+    .coll-item:nth-child(2){grid-column:span 6;}
+    .coll-item:nth-child(3){grid-column:span 6;}
+    .coll-item:nth-child(4){grid-column:span 12;}
+    .coll-item:nth-child(5){grid-column:span 6;}
+    .coll-item:nth-child(6){grid-column:span 6;}
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Shining <span>Stones</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Us</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-diamonds" id="diamonds"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Surat · Gujarat · Est. Since Years</p>
+    <h1 class="hero-title">
+      Shining<br><em>Stones</em>
+    </h1>
+    <p class="hero-sub">Exclusive Designer Jewellery — Crafted for Eternity</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Explore Collection</button>
+      <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-frame">
+      <div class="gem-icon">💎</div>
+    </div>
+    <div class="about-badge">
+      <strong>4.9</strong>
+      <span>★ Google Rating</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">The World of <em>Exclusive</em> Designer Jewellery</h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <p>Welcome to Shining Stones — Surat's premier destination for exclusive designer imitation and diamond jewellery. Nestled in the heart of Jolly Arcade on Ghod Dod Road, we bring you a world-class collection curated to meet every occasion, from intimate celebrations to grand weddings.</p>
+    <p>From dazzling A.D. jewellery to sterling silver rings and fashion-forward accessories, every piece in our store tells a story of craftsmanship, elegance, and timeless beauty. We ship and export our collections worldwide.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">925</div>
+        <div class="stat-label">Silver</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Google</div>
+      </div>
+      <div>
+        <div class="stat-num">647+</div>
+        <div class="stat-label">JustDial Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Worldwide Exports</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Complete <em>Jewellery</em> Services</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">💍</span>
+      <h3>Silver Jewellery</h3>
+      <p>Elegant 925 sterling silver pieces — rings, bangles, earrings, and pendants perfect for gifting and everyday luxury.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✨</span>
+      <h3>A.D. Jewellery</h3>
+      <p>Stunning American Diamond jewellery sets that capture the brilliance of diamonds at remarkable value.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💎</span>
+      <h3>Diamond Jewellery</h3>
+      <p>Curated selection of certified diamond pieces crafted by skilled artisans for life's most precious moments.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">👗</span>
+      <h3>Fashion & Artificial</h3>
+      <p>Trendy, designer fashion jewellery in bold styles to complement every outfit and personality.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Jewellery Repair</h3>
+      <p>Expert repair services to restore your beloved pieces to their original brilliance and beauty.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✦</span>
+      <h3>A.D. Polishing</h3>
+      <p>Professional polishing of A.D. jewellery to revive sparkle and shine, making every piece look brand new.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎀</span>
+      <h3>Jewellery on Rent</h3>
+      <p>Rent exclusive designer jewellery for weddings, functions, and photoshoots. Look stunning without the full investment.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌍</span>
+      <h3>Worldwide Shipping</h3>
+      <p>We ship and export globally, bringing the finest Surat jewellery craftsmanship to customers across the world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="collection-header reveal">
+    <div>
+      <p class="section-label">Curated Selection</p>
+      <h2 class="section-title">The <em>Collection</em></h2>
+    </div>
+    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now →</button>
+  </div>
+  <div class="collection-grid reveal">
+    <div class="coll-item">
+      <div class="coll-bg c1">💍</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">Bridal Sets</div><div class="coll-sub">Wedding Collection</div></div>
+      </div>
+    </div>
+    <div class="coll-item">
+      <div class="coll-bg c2">✨</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">A.D. Jewellery</div><div class="coll-sub">American Diamond</div></div>
+      </div>
+    </div>
+    <div class="coll-item">
+      <div class="coll-bg c3">🪙</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">925 Silver</div><div class="coll-sub">Sterling Collection</div></div>
+      </div>
+    </div>
+    <div class="coll-item">
+      <div class="coll-bg c4">💎</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">Diamond Jewellery</div><div class="coll-sub">Certified Pieces</div></div>
+      </div>
+    </div>
+    <div class="coll-item">
+      <div class="coll-bg c5">📿</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">Fashion Jewellery</div><div class="coll-sub">Trendy Styles</div></div>
+      </div>
+    </div>
+    <div class="coll-item">
+      <div class="coll-bg c6">🎁</div>
+      <div class="coll-overlay">
+        <div><div class="coll-label">Gift Sets</div><div class="coll-sub">For Every Occasion</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <p class="section-label">What Customers Say</p>
+    <h2 class="section-title">Words of <em>Praise</em></h2>
+    <div style="margin-top:2rem;">
+      <div class="rating-big">4.9</div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-meta">Based on Google · JustDial · Facebook Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <p class="review-text">Beautiful collection and very kind service. Found the perfect bridal set for my wedding — exactly what I had dreamed of.</p>
+      <div class="reviewer">
+        <div class="avatar">P</div>
+        <div>
+          <div class="reviewer-name">Priya Mehta</div>
+          <div class="reviewer-date">Google Review</div>
+          <div class="rev-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <p class="review-text">Nice place to buy jewellery. Very cooperative staff. They helped me pick the right silver ring for my anniversary gift.</p>
+      <div class="reviewer">
+        <div class="avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rahul Shah</div>
+          <div class="reviewer-date">Google Review</div>
+          <div class="rev-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <p class="review-text">Great customer service and selection of products. The polishing service brought my old jewellery back to life. Highly recommend!</p>
+      <div class="reviewer">
+        <div class="avatar">A</div>
+        <div>
+          <div class="reviewer-name">Anjali Patel</div>
+          <div class="reviewer-date">Google Review</div>
+          <div class="rev-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <p class="review-text">Rented jewellery for a family function — absolutely gorgeous pieces at an affordable price. Will definitely visit again.</p>
+      <div class="reviewer">
+        <div class="avatar">N</div>
+        <div>
+          <div class="reviewer-name">Neha Desai</div>
+          <div class="reviewer-date">JustDial Review</div>
+          <div class="rev-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<section id="info">
+  <div class="info-block reveal">
+    <h4>Visit Us</h4>
+    <p>2nd Floor, Jolly Arcade<br>M-24/25, Ghod Dod Road<br>Opp. Rangila Park, Athwa<br>Surat, Gujarat — 395001</p>
+  </div>
+  <div class="info-block reveal">
+    <h4>Hours &amp; Contact</h4>
+    <p>Open Daily · Until 9:00 PM</p>
+    <a href="tel:+918980308800">📞 089803 08800</a>
+    <p style="margin-top:.8rem;font-size:.78rem;color:var(--gold);letter-spacing:.1em;">Worldwide Shipping Available</p>
+  </div>
+  <div class="info-block reveal">
+    <h4>Quick Links</h4>
+    <a href="#services">Services →</a>
+    <a href="#collection">Collection →</a>
+    <a href="#reviews">Customer Reviews →</a>
+    <a href="tel:+918980308800">Call to Order →</a>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact">
+  <p class="section-label reveal">Get in Touch</p>
+  <h2 class="section-title reveal">Visit Our <em>Showroom</em></h2>
+  <p class="reveal">Experience our exclusive collection in person. Our experts are ready to help you find the perfect piece for any occasion — from everyday elegance to grand celebrations.</p>
+  <div class="contact-actions reveal">
+    <a href="tel:+918980308800" style="text-decoration:none;">
+      <button class="btn-primary">Call Now: 089803 08800</button>
+    </a>
+    <a href="https://maps.google.com/?q=Shining+Stones+Surat+Jolly+Arcade" target="_blank" style="text-decoration:none;">
+      <button class="btn-outline">Get Directions →</button>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Shining <span>Stones</span></a>
+  <p>© 2025 Shining Stones, Surat · All Rights Reserved</p>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  /* ── CURSOR ── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  });
+  (function animRing(){
+    rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  /* ── SPARKLE DIAMONDS ── */
+  const container = document.getElementById('diamonds');
+  for(let i=0;i<55;i++){
+    const d=document.createElement('div');
+    d.className='diamond';
+    d.style.cssText=`
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${2+Math.random()*5}s;
+      --delay:${Math.random()*6}s;
+      --op:${.15+Math.random()*.55};
+      width:${3+Math.random()*7}px;
+      height:${3+Math.random()*7}px;
+    `;
+    container.appendChild(d);
+  }
+
+  /* ── MARQUEE ── */
+  const items=['Silver Jewellery','Diamond Collection','Bridal Sets','A.D. Jewellery','Fashion Jewellery','Jewellery on Rent','Worldwide Export','Repair Services','925 Sterling Silver','Polishing Services'];
+  const track=document.getElementById('marquee');
+  const band=items.map(t=>`<span>${t}</span><span class="sep">◆</span>`).join('');
+  track.innerHTML=band.repeat(6);
+
+  /* ── SCROLL REVEAL ── */
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');}
+    });
+  },{threshold:.12});
+  reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
